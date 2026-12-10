@@ -808,7 +808,8 @@ function loop(ts){
 }
 
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
-function parseQ(t){t=t.replace(//g,'');const L=t.split('
+function parseQ(t){t=t.replace(/
+/g,'');const L=t.split('
 ').map(s=>s.trim()),mk=/^(?:q(?:uestion)?\s*\d+\s*[:.)-]|\d+\s*[.):-]|[-•*▪●]\s+)\s*/i;let out=[];
 if(L.some(l=>mk.test(l))){L.forEach(l=>{if(!l)return;if(mk.test(l))out.push(l.replace(mk,''));else if(out.length)out[out.length-1]+=' '+l;else out.push(l)})}
 else if(/
@@ -837,7 +838,8 @@ function loadNames(){names=$('#nm').value.split(/
 $('#load').onclick=loadNames;$('#nm').addEventListener('paste',()=>setTimeout(()=>{loadNames();toast('Students loaded')},30));
 $('#shuf').onclick=()=>{names.sort(()=>Math.random()-.5);$('#nm').value=names.join('
 ');loadNames()};
-function parseInput(raw){const t=raw.replace(//g,'').trim();if(!t)return[];if(/^scenario\s*\d+\s*:/im.test(t)){const blocks=t.split(/(?=^scenario\s*\d+\s*:)/im).map(b=>b.trim()).filter(Boolean);return blocks.map(b=>{const lines=b.split('
+function parseInput(raw){const t=raw.replace(/
+/g,'').trim();if(!t)return[];if(/^scenario\s*\d+\s*:/im.test(t)){const blocks=t.split(/(?=^scenario\s*\d+\s*:)/im).map(b=>b.trim()).filter(Boolean);return blocks.map(b=>{const lines=b.split('
 ').map(l=>l.trim()).filter(Boolean);const titleMatch=lines[0].match(/^(scenario\s*\d+)\s*:\s*(.*)$/i);const title=titleMatch?titleMatch[1]:'Scenario';let storyParts=[],qParts=[],inQ=false;if(titleMatch&&titleMatch[2])storyParts.push(titleMatch[2]);for(let i=1;i<lines.length;i++){if(/^questions?\s*:/i.test(lines[i])){inQ=true;const rest=lines[i].replace(/^questions?\s*:/i,'').trim();if(rest)qParts.push(rest.replace(/^[-•*▪●\d.)]+\s*/,''));continue}if(inQ)qParts.push(lines[i].replace(/^[-•*▪●\d.)]+\s*/,''));else storyParts.push(lines[i])}return{title,story:storyParts.join(' '),questions:qParts}})}
 return parseQ(t).map(q=>({title:'Question',story:'',questions:[q]}))}
 function rq(){const l=$('#ql');l.innerHTML='';qs.forEach((q,i)=>{const li=document.createElement('li');li.className=i==qi?'cur':i<qi?'done':'';const s=document.createElement('span');s.textContent=(i+1)+'. '+qSummary(q);const b=document.createElement('button');b.textContent='Remove';b.onclick=()=>{qs.splice(i,1);save();rq();if(phase=='ready')reset()};li.append(s,b);l.append(li)})}
